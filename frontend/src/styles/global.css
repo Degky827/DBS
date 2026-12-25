@@ -177,8 +177,11 @@
   }
 
   .hero-balance-card {
-    background:
-      radial-gradient(120% 140% at 100% 0%, rgba(43, 122, 239, 0.28) 0%, rgba(16, 43, 70, 0) 55%),
+    background: radial-gradient(
+        120% 140% at 100% 0%,
+        rgba(43, 122, 239, 0.28) 0%,
+        rgba(16, 43, 70, 0) 55%
+      ),
       linear-gradient(135deg, #0b1f33 0%, #102b46 58%, #163a60 100%);
     @apply relative overflow-hidden rounded-2xl text-white shadow-[0_22px_48px_-24px_rgba(11,31,51,.65)];
   }
