@@ -86,7 +86,11 @@ export default function MobileBottomNav({ items, onOpenDrawer, drawerOpen }) {
           aria-label="Open full menu"
           className="relative flex min-h-[50px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center transition active:scale-95"
         >
-          <Menu size={19} strokeWidth={drawerOpen ? 2.25 : 1.85} className={drawerOpen ? "text-brand-600" : "text-muted"} />
+          <Menu
+            size={19}
+            strokeWidth={drawerOpen ? 2.25 : 1.85}
+            className={drawerOpen ? "text-brand-600" : "text-muted"}
+          />
           <span
             className={`text-[10.5px] leading-none tracking-tight ${
               drawerOpen ? "font-extrabold text-brand-700" : "font-semibold text-muted"

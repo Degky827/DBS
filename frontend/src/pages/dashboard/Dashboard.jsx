@@ -204,9 +204,7 @@ export default function Dashboard() {
               ) : null}
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                  approved
-                    ? "bg-emerald-400/20 text-emerald-200"
-                    : "bg-amber-400/20 text-amber-200"
+                  approved ? "bg-emerald-400/20 text-emerald-200" : "bg-amber-400/20 text-amber-200"
                 }`}
               >
                 {kycUnavailable ? "KYC unavailable" : approved ? "Identity verified" : copy.label}
