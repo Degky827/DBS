@@ -158,7 +158,43 @@
   }
 
   .card {
-    @apply rounded-xl border border-ink-200 bg-white shadow-[0_1px_2px_rgba(16,43,70,.04),0_12px_32px_-24px_rgba(16,43,70,.28)];
+    @apply rounded-2xl border border-ink-200/85 bg-white shadow-[0_1px_2px_rgba(16,43,70,.04),0_12px_32px_-24px_rgba(16,43,70,.24)];
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-ink-200/85 bg-white shadow-[0_1px_2px_rgba(16,43,70,.04),0_12px_32px_-24px_rgba(16,43,70,.24)]
+      transition duration-200 hover:-translate-y-0.5 hover:border-brand-600/35
+      hover:shadow-[0_16px_36px_-22px_rgba(16,43,70,.32)];
+  }
+
+  .glass-header {
+    @apply sticky top-0 z-30 border-b border-ink-200/75 bg-white/85 backdrop-blur-xl;
+  }
+
+  .mobile-bottom-nav {
+    @apply fixed inset-x-0 bottom-0 z-40 border-t border-ink-200/85 bg-white/92 backdrop-blur-xl
+      shadow-[0_-10px_32px_-16px_rgba(16,43,70,.18)] lg:hidden print:hidden;
+    padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-balance-card {
+    background: radial-gradient(120% 140% at 100% 0%, rgba(43, 122, 239, 0.28) 0%, rgba(16, 43, 70, 0) 55%),
+      linear-gradient(135deg, #0b1f33 0%, #102b46 58%, #163a60 100%);
+    @apply relative overflow-hidden rounded-2xl text-white shadow-[0_22px_48px_-24px_rgba(11,31,51,.65)];
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
   }
 
   .badge-neutral {

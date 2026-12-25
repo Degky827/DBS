@@ -76,7 +76,7 @@ function QuickAction({ to, icon: Icon, label, hint, locked }) {
   return (
     <Link
       to={to}
-      className="group flex items-start gap-3 rounded-xl border border-ink-200 bg-white p-3.5 transition hover:border-brand-600/40 hover:bg-brand-50/40"
+      className="group flex items-start gap-3 rounded-2xl border border-ink-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(16,43,70,.03)] transition duration-200 hover:-translate-y-0.5 hover:border-brand-600/40 hover:bg-brand-50/40 hover:shadow-[0_12px_28px_-20px_rgba(16,43,70,.3)]"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-muted transition group-hover:bg-brand-50 group-hover:text-brand-700">
         <Icon size={17} />
@@ -189,6 +189,73 @@ export default function Dashboard() {
 
       {profileError ? <Alert tone="warning">{profileError}</Alert> : null}
       {walletError ? <Alert tone="warning">{walletError}</Alert> : null}
+
+      <section aria-label="Account balance overview" className="hero-balance-card p-6 sm:p-7">
+        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-200">
+                Total available balance
+              </span>
+              {wallet ? (
+                <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white/90">
+                  {wallet.currency} · {wallet.isActive ? "Active" : "Inactive"}
+                </span>
+              ) : null}
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  approved
+                    ? "bg-emerald-400/20 text-emerald-200"
+                    : "bg-amber-400/20 text-amber-200"
+                }`}
+              >
+                {kycUnavailable ? "KYC unavailable" : approved ? "Identity verified" : copy.label}
+              </span>
+            </div>
+
+            {accountLoading ? (
+              <div className="mt-3 h-10 w-52 animate-pulse rounded-lg bg-white/15" />
+            ) : (
+              <p className="num mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {wallet ? formatCurrency(wallet.balance, wallet.currency) : "No wallet yet"}
+              </p>
+            )}
+            <p className="mt-1.5 text-xs text-white/70 sm:text-[13px]">
+              {approved
+                ? "Instant transfers, deposits, and international-grade ledger protection active."
+                : "Complete identity verification to unlock transfers and payments."}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+            <Link
+              to={approved ? "/transfers" : "/kyc"}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(23,105,224,.95)] transition hover:bg-brand-500 active:translate-y-px"
+            >
+              {approved ? <Send size={15} /> : <LockKeyhole size={15} />}
+              {approved ? "Send money" : "Verify ID"}
+            </Link>
+            <Link
+              to="/payments"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-[13px] font-bold text-white backdrop-blur transition hover:bg-white/18 active:translate-y-px"
+            >
+              <CreditCard size={15} /> Add funds
+            </Link>
+            <Link
+              to="/wallet"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-[13px] font-bold text-white backdrop-blur transition hover:bg-white/18 active:translate-y-px"
+            >
+              <WalletCards size={15} /> Wallet
+            </Link>
+            <Link
+              to="/transactions"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-[13px] font-bold text-white backdrop-blur transition hover:bg-white/18 active:translate-y-px"
+            >
+              <ArrowLeftRight size={15} /> Activity
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard

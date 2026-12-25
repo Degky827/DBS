@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import Logo from "../components/Logo";
 import Alert from "../components/ui/Alert";
+import MobileBottomNav from "../components/ui/MobileBottomNav";
 import { AccountProvider, useAccount } from "../context/AccountContext";
 import { logoutUser } from "../services/authService";
 import { getUnreadNotificationCount, listNotifications } from "../services/notificationService";
@@ -90,6 +91,13 @@ const NAV_SECTIONS = [
       { to: "/settings", label: "Settings", icon: Settings },
     ],
   },
+];
+
+const MOBILE_NAV_ITEMS = [
+  { to: "/dashboard", label: "Home", icon: LayoutDashboard },
+  { to: "/wallet", label: "Wallet", icon: WalletCards },
+  { to: "/transfers", label: "Send", icon: Send, featured: true },
+  { to: "/transactions", label: "Activity", icon: ArrowLeftRight },
 ];
 
 function SidebarNav({ onNavigate, id }) {
@@ -268,7 +276,16 @@ function AuthenticatedLayout() {
       <div className="px-2">
         <Logo light />
       </div>
-      <div className="mt-8 flex-1 overflow-y-auto">
+      <div className="mt-5 px-1">
+        <Link
+          to="/transfers"
+          onClick={onNavigate}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(23,105,224,.9)] transition hover:bg-brand-500 active:translate-y-px"
+        >
+          <Send size={15} /> Send money
+        </Link>
+      </div>
+      <div className="sidebar-scroll mt-6 flex-1 overflow-y-auto pr-1">
         <SidebarNav
           id={onNavigate ? "primary-navigation-drawer" : "primary-navigation"}
           onNavigate={onNavigate}
@@ -306,7 +323,7 @@ function AuthenticatedLayout() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-[260px] flex-col border-r border-white/5 bg-midnight px-4 py-6 lg:flex print:hidden">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-[260px] flex-col border-r border-white/5 bg-gradient-to-b from-midnight to-midnight-deep px-4 py-6 lg:flex print:hidden">
         {sidebarContent()}
       </aside>
 
@@ -349,7 +366,7 @@ function AuthenticatedLayout() {
       </AnimatePresence>
 
       <div className="lg:pl-[260px] print:pl-0">
-        <header className="sticky top-0 z-30 border-b border-ink-200/80 bg-white/95 backdrop-blur print:hidden">
+        <header className="glass-header print:hidden">
           <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               ref={menuButtonRef}
@@ -593,7 +610,7 @@ function AuthenticatedLayout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1280px] px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8 print:max-w-none print:p-0"
+          className="mx-auto w-full max-w-[1280px] px-4 pb-24 pt-5 outline-none sm:px-6 lg:px-8 lg:py-8 print:max-w-none print:p-0"
         >
           {statusNotice ? (
             <div className="mb-5">
@@ -603,6 +620,12 @@ function AuthenticatedLayout() {
           <Outlet />
         </main>
       </div>
+
+      <MobileBottomNav
+        items={MOBILE_NAV_ITEMS}
+        onOpenDrawer={() => setDrawerOpen(true)}
+        drawerOpen={drawerOpen}
+      />
     </div>
   );
 }

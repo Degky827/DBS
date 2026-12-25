@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import Logo from "../components/Logo";
+import MobileBottomNav from "../components/ui/MobileBottomNav";
 import { logoutUser } from "../services/authService";
 import { initialsOf } from "../utils/format";
 import { isAdmin, isFinance, isOfficer, roleLabel } from "../utils/roles";
@@ -104,6 +105,33 @@ const sectionsFor = (user) => {
   if (isFinance(user)) sections.push(financeSection);
   sections.push(systemSection);
   return sections;
+};
+
+const staffMobileItemsFor = (user) => {
+  if (isAdmin(user)) {
+    return [
+      { to: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
+      { to: "/admin/users", label: "Users", icon: Users },
+      { to: "/admin/audit-logs", label: "Audit", icon: ScrollText },
+      { to: "/health", label: "Health", icon: Activity },
+    ];
+  }
+  if (isOfficer(user)) {
+    return [
+      { to: "/officer/dashboard", label: "Overview", icon: ShieldCheck },
+      { to: "/officer/verifications", label: "Queue", icon: FileSearch, end: true },
+      { to: "/health", label: "Health", icon: Activity },
+    ];
+  }
+  if (isFinance(user)) {
+    return [
+      { to: "/finance/dashboard", label: "Overview", icon: LayoutDashboard },
+      { to: "/finance/transactions", label: "Txns", icon: ArrowLeftRight },
+      { to: "/finance/disputes", label: "Disputes", icon: Gavel },
+      { to: "/health", label: "Health", icon: Activity },
+    ];
+  }
+  return [{ to: "/health", label: "Health", icon: Activity }];
 };
 
 function SidebarNav({ user, onNavigate, id }) {
@@ -288,7 +316,7 @@ export default function StaffLayout() {
       </AnimatePresence>
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 border-b border-ink-200/80 bg-white/95 backdrop-blur">
+        <header className="glass-header">
           <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               ref={menuButtonRef}
@@ -380,11 +408,17 @@ export default function StaffLayout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1440px] px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8"
+          className="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-5 outline-none sm:px-6 lg:px-8 lg:py-8"
         >
           <Outlet />
         </main>
       </div>
+
+      <MobileBottomNav
+        items={staffMobileItemsFor(user)}
+        onOpenDrawer={() => setDrawerOpen(true)}
+        drawerOpen={drawerOpen}
+      />
     </div>
   );
 }
