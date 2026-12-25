@@ -72,6 +72,13 @@ services:
       - key: DEMO_SEED_PASSWORD
         sync: false
 
+      # Cross-origin frontend support (e.g. Vercel SPA calling Render API).
+      # Set CORS_ORIGIN and APP_ORIGIN to your Vercel URL in the dashboard.
+      - key: APP_ORIGIN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+
       # Chapa and Didit stay disabled until their sandbox credentials exist.
       - key: CHAPA_SECRET_KEY
         sync: false
@@ -104,7 +111,7 @@ envVarGroups:
       - key: REFRESH_COOKIE_PATH
         value: /api/auth
       - key: REFRESH_COOKIE_SAME_SITE
-        value: lax
+        value: none
       - key: COOKIE_SECURE
         value: "true"
       - key: TRUST_PROXY
