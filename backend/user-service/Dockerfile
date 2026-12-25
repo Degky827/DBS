@@ -32,7 +32,8 @@ ENV NODE_ENV=production
 # npm and corepack are build-time tooling; the runtime only executes
 # `node server.js`. Removing them drops their bundled dependency tree - and the
 # advisories it carries - from the image that is actually served.
-RUN apk add --no-cache su-exec \
+RUN apk upgrade --no-cache \
+  && apk add --no-cache su-exec \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
   && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
